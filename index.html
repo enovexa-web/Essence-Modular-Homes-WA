@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essence Modular Homes WA</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--gold:#d9b262;--light:#f4f3ee;--dark:#1f2422}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--light);background:var(--dark)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--dark)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.slide.active{opacity:1;visibility:visible}
+.photo{position:absolute;inset:0;background-position:center;background-size:cover;transform:scale(1);filter:saturate(.7);transition:transform 1s step-end}
+.slide.active .photo{transform:scale(1.12);transition:transform 6s ease-out}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,35,35,.7),rgba(30,35,35,0) 60%),rgba(42,49,49,.55)}
+.content{position:absolute;z-index:1;left:7vw;right:7vw;bottom:13vh}
+h1,.content h2{font-size:clamp(2.6rem,8vw,8rem);line-height:1;font-weight:700;text-transform:uppercase}
+.content span{display:block;clip-path:inset(0 0 100% 0);transform:translateY(60px)}
+.content p{font-size:clamp(1rem,1.5vw,1.35rem);line-height:1.6;max-width:36em;margin-top:2vh;opacity:0;transform:translateY(40px);filter:blur(8px)}
+.active .content span{clip-path:inset(-10% 0 -10% 0);transform:none;transition:clip-path .8s .2s ease,transform .8s .2s cubic-bezier(.2,.7,.2,1)}
+.active .content p{opacity:1;transform:none;filter:none;transition:all .8s .5s cubic-bezier(.2,.7,.2,1)}
+.controls{position:absolute;z-index:2;left:7vw;bottom:5vh;display:flex;gap:12px;align-items:center}
+.controls button{cursor:pointer;border:0;background:rgba(255,255,255,.4);color:var(--light);font:500 .9rem Outfit,sans-serif}
+.dot{width:36px;height:4px}
+.dot{position:relative;overflow:hidden}
+.dot::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.dot[aria-current="true"]::after{animation:load 5s linear forwards}
+@keyframes load{to{transform:scaleX(1)}}
+header{position:fixed;top:0;left:0;right:0;z-index:10;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:space-between;padding:10px 5vw;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.15rem;line-height:1.15;color:var(--gold)}
+.brand img{height:130px;width:auto}
+@media(max-width:600px){.brand img{height:78px}}
+.brand small{display:block;font-size:.8rem;font-weight:400;color:var(--light)}
+nav{display:flex;gap:44px;font-weight:500;text-transform:uppercase}
+nav a:hover,nav a[aria-current]{color:var(--gold)}
+.menu{display:none;background:none;border:0;color:var(--light);font:500 1rem Outfit,sans-serif;cursor:pointer}
+@media(max-width:1000px){
+ header{flex-wrap:wrap}
+ .menu{display:block}
+ nav{display:none;width:100%;flex-direction:column;gap:18px;background:var(--dark);padding:20px}
+ nav.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.photo{transform:none!important}.dot[aria-current="true"]::after{animation:none;transform:none}}
+.about{background:#fff;color:var(--dark);padding:110px 7vw 90px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.about img{width:100%;height:auto;display:block}
+.about h2{font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.05;text-transform:uppercase;margin-bottom:24px}
+.eyebrow{color:#8a6420;font-weight:600;margin-bottom:12px}
+.about p{line-height:1.7;margin-bottom:16px;font-size:1.08rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+header{transition:background .3s}
+header.light{color:var(--dark);text-shadow:none}
+header.light .menu{color:var(--dark)}
+header.light nav a:hover,header.light nav a[aria-current]{color:#8a6420}
+header.light nav.open{color:var(--light)}
+.about{overflow:hidden}
+.about img.reveal{transform:translateX(-120px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.about img.reveal.in{transform:none}
+.more{display:inline-block;color:#8a6420;font-weight:600;border-bottom:2px solid var(--gold);padding-bottom:2px}
+@media(max-width:850px){.about-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal,.about img.reveal{opacity:1;transform:none}}
+.about-text>*{opacity:0;transform:translateX(120px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.about-text.in>*{opacity:1;transform:none}
+.about-text>:nth-child(2){transition-delay:.15s}
+.about-text>:nth-child(3){transition-delay:.3s}
+.about-text>:nth-child(4){transition-delay:.45s}
+.about-text>:nth-child(n+5){transition-delay:.6s}
+@media(prefers-reduced-motion:reduce){.about-text>*{opacity:1;transform:none}}
+.homes{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:185px 7vw 56px;overflow:hidden;isolation:isolate}
+.homes::before,.homes::after{content:"";position:absolute;inset:0;z-index:-1}
+.homes::before{z-index:-2;background:url("our-homes.jpg") center/cover;filter:saturate(.7);transition:transform 6s ease-out}
+.homes:has(.homes-text.in)::before{transform:scale(1.07)}
+.homes::after{background:linear-gradient(0deg,rgba(30,35,35,.6),rgba(30,35,35,0) 50%),rgba(42,49,49,.62)}
+.homes{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.homes-text{max-width:36rem;line-height:1.7;font-size:1.05rem;margin-bottom:44px}
+.homes-text .kicker{display:flex;align-items:center;gap:14px;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:.82rem;font-weight:600}
+.kicker::before{content:"";width:44px;height:2px;background:var(--gold)}
+.homes-text h2{font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:1.05;text-transform:uppercase;margin:14px 0 20px}
+.homes-text h2 em{font-style:normal;color:var(--gold);display:block}
+.homes-text>p{margin-bottom:14px;color:#e4e5e3}
+.homes-text>*{opacity:0;transform:translateX(-90px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.homes-text.in>*{opacity:1;transform:none}
+.homes-text>:nth-child(2){transition-delay:.15s}
+.homes-text>:nth-child(3){transition-delay:.3s}
+.homes-text>:nth-child(4){transition-delay:.45s}
+.homes-text>:nth-child(5){transition-delay:.6s}
+@media(prefers-reduced-motion:reduce){.homes-text>*{opacity:1;transform:none}.homes::before{transform:none!important}}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;color:var(--dark);padding:80px 3vw 30px}
+.perk{text-align:center;padding:20px 2vw;opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.perk+.perk{border-left:1px solid #ddd}
+.perks .in{opacity:1;transform:none}
+.perk:nth-child(2){transition-delay:.15s}
+.perk:nth-child(3){transition-delay:.3s}
+.perk:nth-child(4){transition-delay:.45s}
+.perk svg{width:90px;height:90px;fill:none;stroke:#c29a45;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.perk h3{font-size:1.45rem;margin:28px 0 12px;line-height:1.3}
+.perk p{line-height:1.65}
+@media(max-width:850px){.perks{grid-template-columns:1fr 1fr}.perk:nth-child(3){border-left:0}}
+@media(max-width:500px){.perks{grid-template-columns:1fr}.perk+.perk{border-left:0;border-top:1px solid #ddd}}
+@media(prefers-reduced-motion:reduce){.perk{opacity:1;transform:none}}
+.statement{background:#fff;color:var(--dark);text-align:center;padding:100px 7vw 40px}
+.statement h2{max-width:28em;margin:auto;font-size:clamp(1.7rem,3.3vw,3.3rem);line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.statement em{font-style:normal;color:#a87c2c}
+.statement span{display:inline-block;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.statement.in span{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.statement span{opacity:1;transform:none}}
+.why{background:#fff;color:var(--dark);padding:40px 4vw 70px;overflow:hidden;text-align:center}
+.why-label{text-transform:uppercase;letter-spacing:.18em;font-weight:600;font-size:.85rem;color:#8a6420}
+.why h2{font-size:clamp(2rem,4.5vw,4rem);margin:14px 0 60px}
+.why-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:3vw;align-items:center;text-align:left}
+.why-grid img{width:100%;height:auto;opacity:0;transform:translateY(90px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.col{display:flex;flex-direction:column;gap:56px}
+.benefit{display:flex;gap:22px;opacity:0;transform:translateX(-90px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.right .benefit{transform:translateX(90px)}
+.benefit:nth-child(2){transition-delay:.2s}
+.benefit:nth-child(3){transition-delay:.4s}
+.why .benefit.in,.why-grid img.in{opacity:1;transform:none}
+.benefit b{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#f7f1e2;color:#8a6420}
+.benefit h3{font-size:1.3rem;margin:10px 0 10px}
+.benefit p{line-height:1.65}
+@media(max-width:1000px){.why-grid{grid-template-columns:1fr}.why-grid img{max-width:560px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.why .benefit,.why-grid img{opacity:1;transform:none}}
+.cta img{contain:size}
+.cta{display:grid;grid-auto-rows:400px;grid-template-columns:1fr 1fr;gap:3vw;background:#fff;color:var(--dark);padding:40px 6vw;overflow:hidden}
+.cta img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center top;opacity:0;transform:translateX(-240px);transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.cta-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 3vw;border:1px solid #e6e2d8;border-right:0;opacity:0;transform:translateY(70px);transition:opacity 1s .2s ease,transform 1s .2s ease}
+.cta img.in,.cta-card.in{opacity:1;transform:none}
+.cta svg{width:60px;height:60px;fill:none;stroke:#c29a45;stroke-width:2;stroke-linejoin:round}
+.cta h2{font-size:clamp(1.6rem,2.6vw,2.4rem);margin:14px 0 10px}
+.cta p{line-height:1.7;max-width:32em}
+@media(max-width:850px){.cta{grid-template-columns:1fr}.cta{grid-auto-rows:auto}.cta img{contain:none;height:300px}}
+@media(prefers-reduced-motion:reduce){.cta img,.cta-card{opacity:1;transform:none}}
+.contact-btn{background:var(--gold);color:var(--dark);font-weight:600;padding:13px 34px;margin-top:22px;transition:background .3s,color .3s}
+.contact-btn:hover{background:var(--dark);color:var(--light)}
+.foot{background:var(--dark);padding:60px 7vw 24px;line-height:1.7}
+.foot-grid{display:grid;grid-template-columns:1.3fr .8fr 1.2fr;gap:40px}
+.foot img{height:110px;width:auto;margin-bottom:14px}
+.foot h3{color:var(--gold);margin-bottom:12px}
+.foot-grid a{display:block;padding:3px 0;overflow-wrap:anywhere}
+.foot a:hover{color:var(--gold)}
+.copy{margin-top:40px;padding-top:20px;text-align:center;font-size:.9rem}
+@media(max-width:750px){.foot-grid{grid-template-columns:1fr;text-align:center}}
+nav{margin-left:auto}
+.social{display:flex;gap:12px}
+.social a{width:36px;height:36px;display:grid;place-items:center;font-size:1.35rem;transition:color .3s}
+.social a:hover{color:var(--gold)}
+@media(max-width:1200px) and (min-width:1001px){header nav{gap:24px}}
+@media(max-width:1000px){.social{margin-left:auto}header nav{order:3;margin-left:0}}
+@media(min-width:1001px){header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;row-gap:14px;align-content:center}header .brand{grid-column:1;grid-row:1/3}header .social{grid-column:2;grid-row:1;justify-self:end;align-self:end}header nav{grid-column:2;grid-row:2;justify-self:end;align-self:start}}
+@media(max-width:1000px){header{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:8px;align-items:center}header .brand{grid-column:1;grid-row:1/3;min-width:0}header .social{grid-column:2;grid-row:1;justify-self:end}header .menu{grid-column:2;grid-row:2;justify-self:end}header nav{grid-column:1/-1;grid-row:3}}
+@media(min-width:1001px){header .social{align-self:start;margin-top:4px}}
+@keyframes headUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+header .brand,header .menu,header nav a,header .social a{animation:headUp .7s ease-out backwards}
+header nav a{display:inline-block}
+header .menu{animation-delay:.15s}
+header nav a:nth-child(1){animation-delay:.15s}
+header nav a:nth-child(2){animation-delay:.25s}
+header nav a:nth-child(3){animation-delay:.35s}
+header nav a:nth-child(4){animation-delay:.45s}
+header nav a:nth-child(5){animation-delay:.55s}
+header nav a:nth-child(6){animation-delay:.6s}
+header .social a:nth-child(1){animation-delay:.65s}
+header .social a:nth-child(2){animation-delay:.75s}
+header .social a:nth-child(3){animation-delay:.85s}
+@media(prefers-reduced-motion:reduce){header .brand,header .menu,header nav a,header .social a{animation:none}}
+.foot-slide{overflow:hidden;margin:40px -7vw 10px}
+.foot-slide>div{display:flex;width:260%;animation:footSlide 11s linear infinite}
+.foot-slide svg{display:block;width:50%;height:auto;font-weight:700;font-size:70px;fill:rgba(255,255,255,.16)}
+@keyframes footSlide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.foot-slide>div{animation:none}}
+.home-features{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5vw;list-style:none}
+.home-features li{line-height:1.6;opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.home-features li.in{opacity:1;transform:none}
+.home-features li:nth-child(2){transition-delay:.15s}
+.home-features li:nth-child(3){transition-delay:.3s}
+.home-features li:nth-child(4){transition-delay:.45s}
+.home-features h3{font-size:1.15rem;margin-bottom:6px}
+.home-features p{color:#d5d7d5;font-size:.98rem}
+@media(max-width:850px){.home-features{grid-template-columns:1fr 1fr;gap:28px 20px}}
+@media(max-width:480px){.home-features{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.home-features li{opacity:1;transform:none;transition:none}}
+.showcase{background:#f3f4ee;color:var(--dark);padding:80px 4vw;display:grid;gap:40px;overflow:hidden}
+.show-row{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.show-row img{width:100%;height:100%;min-height:380px;object-fit:cover;opacity:0;transform:translateX(-160px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.show-card{background:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;padding:40px 4vw;line-height:1.7}
+.show-card h3{font-size:clamp(1.5rem,2.2vw,2rem);margin-bottom:16px}
+.show-card p{max-width:32em;margin-bottom:12px}
+.show-card>*{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.show-card>:nth-child(2){transition-delay:.2s}
+.show-card>:nth-child(3){transition-delay:.4s}
+.show-row img.in,.show-card>.in{opacity:1;transform:none}
+@media(max-width:850px){.show-row{grid-template-columns:1fr;gap:0}.show-row img{min-height:0;height:300px}}
+@media(prefers-reduced-motion:reduce){.show-row img,.show-card>*{opacity:1;transform:none;transition:none}}
+.gallery{background:#fff;padding:60px 4vw 20px}
+.gal-window{overflow:hidden}
+.gal-track{display:flex;gap:20px}
+.gal-track img{flex:0 0 calc((100% - 40px)/3);width:calc((100% - 40px)/3);aspect-ratio:3/4;object-fit:cover}
+@media(max-width:850px){.gal-track img{flex-basis:calc((100% - 20px)/2);width:calc((100% - 20px)/2)}}
+@media(max-width:550px){.gal-track img{flex-basis:100%;width:100%}}
+@media(prefers-reduced-motion:reduce){.gal-window{overflow-x:auto}}
+.gal-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--dark);background:none;color:var(--dark);cursor:pointer;transition:background .3s,border-color .3s}
+.gal-nav button:hover{background:var(--gold);border-color:var(--gold)}
+.show-row img,.cta img,.gal-track img{clip-path:inset(0)}
+.show-row img{transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),scale .5s ease,clip-path .5s ease}
+.cta img{transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1),scale .5s ease,clip-path .5s ease}
+.gal-track img{transition:scale .5s ease,clip-path .5s ease}
+.show-row img:hover,.cta img:hover,.gal-track img:hover{scale:1.08;clip-path:inset(3.7%)}
+@media(prefers-reduced-motion:reduce){.show-row img,.cta img,.gal-track img{transition:none}}
+.menu span{display:block;height:3px;width:30px;margin:6px 0 6px auto;border-radius:3px;background:currentColor}
+.menu span:nth-child(2){width:18px}
+.menu{padding:4px 0}
+.menu span{transition:width .3s ease,background .3s ease}
+.menu:hover span,.menu:focus-visible span{background:var(--gold)}
+.menu:hover span:nth-child(1),.menu:hover span:nth-child(3),.menu:focus-visible span:nth-child(1),.menu:focus-visible span:nth-child(3){width:18px}
+.menu:hover span:nth-child(2),.menu:focus-visible span:nth-child(2){width:30px}
+@media(max-width:600px){.social{gap:8px}.social a{width:30px;height:30px;font-size:1.1rem}}
+@media(max-width:1000px){
+header nav,header nav.open{display:flex;position:absolute;top:100%;left:5vw;right:5vw;width:auto}
+header nav,header.light nav{color:var(--light)}
+header nav{opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+header nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+header nav a{opacity:0;translate:0 14px;transition:opacity .25s ease,translate .25s ease,color .3s}
+header nav.open a{opacity:1;translate:0 0;transition:opacity .4s ease,translate .4s ease,color .3s}
+header nav.open a:nth-child(1){transition-delay:.08s}
+header nav.open a:nth-child(2){transition-delay:.13s}
+header nav.open a:nth-child(3){transition-delay:.18s}
+header nav.open a:nth-child(4){transition-delay:.23s}
+header nav.open a:nth-child(5){transition-delay:.28s}
+header nav.open a:nth-child(6){transition-delay:.33s}
+}
+/* one paragraph style everywhere */
+p:not(.eyebrow):not(.why-label):not(.kicker):not(.copy),.home-features p,.foot-grid a{font-family:Outfit,system-ui,sans-serif;font-weight:400;font-size:1.05rem;line-height:1.95;letter-spacing:0}
+.about p:not(.eyebrow),.perk p,.benefit p,.show-card p,.cta p,.who p{color:#4d5451}
+@media(max-width:750px){.foot-grid{text-align:left}.foot-grid img{display:block}.copy{text-align:left}}
+</style>
+<style>
+header .brand img{height:76px;width:auto}
+.foot .foot-grid img{height:72px;width:auto}
+@media(max-width:700px){header .brand img{height:54px}.foot .foot-grid img{height:62px}}
+</style>
+<style>.foot .foot-name{font-size:1.3rem;font-weight:700;color:var(--gold);margin:4px 0 8px}</style>
+<style>header .brand img{margin-top:18px}@media(max-width:700px){header .brand img{margin-top:8px}}</style>
+<style>
+body,body *{font-family:Outfit,system-ui,sans-serif}
+h1,h2,h3,h4,p,li,a,figcaption,button,nav{font-weight:400!important}
+p,li{font-size:1.05rem!important;line-height:1.95!important}
+body>section:not(.hero) h2:not(.content h2){text-transform:uppercase;letter-spacing:.08em;line-height:1.2;font-size:clamp(2.2rem,4.2vw,3.8rem)}
+body>section:not(.hero) h2 em{font-style:normal;color:#8a6238}
+body>section.statement h2{font-size:clamp(1.2rem,2.3vw,2.2rem)!important;line-height:1.6!important;letter-spacing:.04em!important;max-width:1200px;margin-left:auto;margin-right:auto}
+body>section .cta-card h2{font-size:clamp(1.6rem,2.6vw,2.4rem)!important}
+</style>
+<style>.foot p.foot-name{font-size:1.3rem!important;font-weight:700!important}</style>
+<style>.statement p.budget-line{text-transform:uppercase;letter-spacing:.04em;max-width:46rem;margin:24px auto 0;color:#8a6238;font-size:1.25rem!important}</style>
+</head>
+<body>
+<section class="hero" id="home">
+  <header>
+    <a class="brand" href="#home">
+      <img src="logo.png" alt="Essence Modular Homes WA">
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="process.html">Process</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <div class="slide active">
+    <div class="photo" style="background-image:url(slide1.jpg)"></div>
+    <div class="content"><h1><span>Room to<br>unwind</span></h1><p>Budget-friendly modular homes with warm timber, wide glass and room to relax.</p></div>
+  </div>
+  <div class="slide">
+    <div class="photo" style="background-image:url(slide2.jpg)"></div>
+    <div class="content"><h2><span>Simple<br>by design</span></h2><p>Clean lines and open living that sit comfortably in the landscape.</p></div>
+  </div>
+  <div class="slide">
+    <div class="photo" style="background-image:url(slide3.jpg)"></div>
+    <div class="content"><h2><span>At home<br>in nature</span></h2><p>Timber cladding and big picture windows bring the outdoors into every day.</p></div>
+  </div>
+  <div class="controls"><button class="dot" aria-label="Slide 1"></button><button class="dot" aria-label="Slide 2"></button><button class="dot" aria-label="Slide 3"></button></div>
+</section>
+
+<section class="perks" id="perks">
+  <div class="perk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20 24 8h34L42 20ZM42 20v9L58 17V8M8 20v9h34M8 36v9h34l16-12v-8M8 52v9h34l16-12v-8M8 36l5-4M8 52l5-4"/></svg><h3>Quality Materials</h3><p>Materials chosen with comfort, durability and everyday living in mind.</p></div>
+  <div class="perk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10h44v44H10ZM10 30h20V10M30 30v12M30 50v4M40 30h14M30 30h3"/></svg><h3>Flexible Floor Plans</h3><p>Layouts to suit different households, from compact spaces to family homes.</p></div>
+  <div class="perk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58V8h36M14 20 26 8M14 24l12 12-12 12M26 8v50H8M44 8v18M34 26h20v18H34ZM44 26v18"/></svg><h3>Our Own Factory</h3><p>We manufacture our homes in sections, then deliver and assemble them on your block.</p></div>
+  <div class="perk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 8h30v48H12ZM18 14h18v10H18ZM19 33h3M31 33h3M19 43h3M31 43h3M46 38a8 4 0 1 0 .1 0M38 42v12c0 6 16 6 16 0V42M38 48c0 6 16 6 16 0"/></svg><h3>Clear Pricing</h3><p>Talk through your quote and what it includes, so you can plan your budget.</p></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <img class="reveal" src="about-house.jpg" alt="Illustration of a single-storey modular home with a deck and landscaped garden">
+    <div class="about-text">
+      <p class="eyebrow">About us</p>
+      <h2>Homes made to fit your life</h2>
+      <p>Essence Modular Homes WA provides modular houses for people across Western Australia. Owning a home can be hard, so our focus is budget-friendly living: a comfortable, welcoming space for all.</p>
+      <p id="process">We manufacture our homes in our own factory. Each home is built in sections, then brought to your block and put together, so there’s less building work on your doorstep.</p>
+      <div id="more" hidden>
+        <p>Every household is different. You might be starting out, making room for family, or adding a quiet place to work or host guests. We start by listening to how you want to live.</p>
+        <p>From your first enquiry, we’re happy to talk through your ideas, your block and your budget, so you can choose your next step with confidence.</p>
+      </div>
+      <a class="more" href="about.html">Read more</a>
+    </div>
+  </div>
+</section>
+
+<section class="homes" id="our-homes">
+  <div class="homes-text">
+    <p class="kicker">Our Modular Homes</p>
+    <h2>Explore <em>our designs</em></h2>
+    <p>Discover modular home models in a range of designs, sizes and layouts. Whether you need a compact retreat or room for the whole family, find a space that suits the way you live and the budget you have.</p>
+    <p>Not sure which design is right for you? Tell us about your block, your budget and your plans, and we’ll talk through the options together.</p>
+  </div>
+  <ul class="home-features">
+    <li><h3>Sizes to suit</h3><p>From a compact retreat to room for the whole family.</p></li>
+    <li><h3>Flexible layouts</h3><p>Plan the number of bedrooms around how you live.</p></li>
+    <li><h3>Cook and gather</h3><p>Choose where the kitchen and shared spaces sit.</p></li>
+    <li><h3>Outdoor connection</h3><p>Think about how your home opens to the outside.</p></li>
+  </ul>
+</section>
+
+<section class="statement" id="statement">
+  <h2><span style="transition-delay:0ms">Modular</span> <span style="transition-delay:70ms">living</span> <span style="transition-delay:140ms">made</span> <span style="transition-delay:210ms">simple</span> <span style="transition-delay:280ms">across</span> <span style="transition-delay:350ms">Western</span> <span style="transition-delay:420ms">Australia,</span> <span style="transition-delay:490ms">from</span> <span style="transition-delay:560ms">your</span> <span style="transition-delay:630ms">first</span> <span style="transition-delay:700ms">idea</span> <span style="transition-delay:770ms">and</span> <span style="transition-delay:840ms">design</span> <span style="transition-delay:910ms">choice</span> <span style="transition-delay:980ms">to</span> <span style="transition-delay:1050ms">the</span> <span style="transition-delay:1120ms">day</span> <span style="transition-delay:1190ms">you</span> <span style="transition-delay:1260ms">settle</span> <span style="transition-delay:1330ms">in,</span> <em><span style="transition-delay:1400ms">with</span> <span style="transition-delay:1470ms">a</span> <span style="transition-delay:1540ms">local</span> <span style="transition-delay:1610ms">team</span> <span style="transition-delay:1680ms">beside</span> <span style="transition-delay:1750ms">you</span></em></h2>
+  <p class="budget-line">Budget-friendly modular homes, planned around what you can comfortably afford</p>
+</section>
+
+<section class="why" id="why">
+  <p class="why-label">Our benefits</p>
+  <h2>Why choose our homes</h2>
+  <div class="why-grid">
+    <div class="col left">
+      <div class="benefit"><b>01</b><div><h3>Comfortable Living</h3><p>Thoughtfully planned spaces that make everyday routines feel easy and relaxed.</p></div></div>
+      <div class="benefit"><b>02</b><div><h3>Flexible Layouts</h3><p>Choose a design that suits your household, whether you need one bedroom or more.</p></div></div>
+      <div class="benefit"><b>03</b><div><h3>Efficient Build Times</h3><p>Building in our own factory helps move your project along with less disruption on site.</p></div></div>
+    </div>
+    <img src="why-house.jpg" alt="Cutaway illustration showing the roof, walls and floor frame of a house">
+    <div class="col right">
+      <div class="benefit"><b>04</b><div><h3>Budget Friendly</h3><p>Designed with affordability in mind, with options to suit different budgets.</p></div></div>
+      <div class="benefit"><b>05</b><div><h3>Indoor-Outdoor Flow</h3><p>Wide windows and decks can connect your living areas with the outdoors.</p></div></div>
+      <div class="benefit"><b>06</b><div><h3>Local WA Business</h3><p>Deal with a Western Australian business that supports the local community.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="show-row">
+    <img src="exterior.jpg" alt="Modular home with dark vertical cladding, timber panels and entry steps">
+    <div class="show-card"><h3>Exterior design</h3><p>Clean lines, vertical cladding and warm timber accents give a modular home a modern look that sits comfortably in its surroundings.</p><p>Think about your colours, window placement and entry steps to make the outside feel like your own.</p></div>
+  </div>
+  <div class="show-row">
+    <img src="interior.jpg" alt="Open-plan dining and kitchen area with floor-to-ceiling windows">
+    <div class="show-card"><h3>Interior spaces</h3><p>Open-plan living brings the kitchen, dining and lounge together, while wide windows fill the home with natural light.</p><p>Choose finishes, flooring and lighting that suit the way you cook, gather and relax.</p></div>
+  </div>
+</section>
+
+<section class="gallery" aria-label="Photo gallery"><div class="gal-window"><div class="gal-track"><img src="gallery-1.jpg" alt="Timber cabin with corner glazing, lighting and a deck"><img src="gallery-2.jpg" alt="Timber-lined lounge with garden views"><img src="gallery-3.jpg" alt="Timber-lined shower room with stone-look floor"><img src="gallery-4.jpg" alt="Timber sauna with warm lighting and bench seating"><img src="gallery-5.jpg" alt="White modular cabin with a large window and timber deck"><img src="gallery-6.jpg" alt="Light timber changing room with a round table and rug"><img src="gallery-7.jpg" alt="Toilet room with timber-lined walls and water heater"><img src="gallery-8.jpg" alt="Dark modular cabin with a large window and garden"></div></div><div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous photo"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" class="gal-next" aria-label="Next photo"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></section>
+
+<section class="cta" id="contact">
+  <img src="cta-home.jpg" alt="Modular studio with timber cladding, sliding glass doors and a paved garden path">
+  <div class="cta-card">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 32 8l26 22M12 26v30h40V26M26 56V38h12v18"/></svg>
+    <h2>Ready to plan your space?</h2>
+    <p>Renting and thinking about your own place? Tell us about your block, ideas and budget, and let’s talk about your options.</p>
+    <a class="contact-btn" href="contact.html">Contact us</a>
+  </div>
+</section>
+
+
+
+
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div><img src="logo.png" alt="Essence Modular Homes WA"><p class="foot-name">Essence Modular Homes WA</p><p>Modular Homes &bull; Western Australia<br>A space for all.</p></div>
+    <div><h3>Explore</h3><a href="#home" aria-current="page">Home</a><a href="about.html">About</a><a href="service.html">Services</a><a href="process.html">Process</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div>
+    <div><h3>Get in touch</h3><a href="mailto:essence.modularhomeswa@gmail.com">essence.modularhomeswa@gmail.com</a><a href="tel:+61469947953">+61 469 947 953</a><p>Western Australia</p></div>
+  </div>
+  <div class="foot-slide" aria-hidden="true"><div><svg viewBox="0 0 1040 80"><text x="0" y="62" textLength="1000" lengthAdjust="spacingAndGlyphs">ESSENCE MODULAR HOMES WA</text></svg><svg viewBox="0 0 1040 80"><text x="0" y="62" textLength="1000" lengthAdjust="spacingAndGlyphs">ESSENCE MODULAR HOMES WA</text></svg></div></div>
+  <p class="copy">&copy; 2026 Essence Modular Homes WA. All rights reserved.</p>
+</footer>
+<script>
+const b=document.querySelector('.menu'),n=document.getElementById('nav');
+b.onclick=()=>b.setAttribute('aria-expanded',n.classList.toggle('open'));
+n.onclick=e=>{if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded',false)}};
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];
+let cur=0,timer;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){
+  cur=(i+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  dots.forEach(d=>d.setAttribute('aria-current',false));
+  void dots[cur].offsetWidth; // restart the loading bar
+  dots[cur].setAttribute('aria-current',true);
+  play();
+}
+function play(){
+  clearTimeout(timer);
+  if(!still)timer=setTimeout(()=>show(cur+1),5000);
+}
+dots.forEach((d,k)=>d.onclick=()=>show(k));
+slides[0].classList.remove('active');
+requestAnimationFrame(()=>requestAnimationFrame(()=>show(0)));
+const head=document.querySelector('header');
+const onScroll=()=>{const y=head.offsetHeight/2;head.classList.toggle('light',[...document.querySelectorAll('.gallery,.showcase,.why,.cta,.perks,.about,.statement,.benefit,.why-grid img,.cta-card')].some(el=>{const r=el.getBoundingClientRect();return r.top<y&&r.bottom>y}))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal,.about-text,.homes-text,.perk,.statement,.benefit,.why-grid img,.cta-card,.home-features li,.show-row img,.show-card>*').forEach(el=>io.observe(el));
+// the banner photo waits until it is well in view, so the slide can be seen
+const late=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');late.unobserve(e.target)}}),{threshold:.45});
+late.observe(document.querySelector('.cta img'));
+(()=>{
+// gallery: one photo at a time, every 4 seconds or with the arrows
+const track=document.querySelector('.gal-track');let moving=false,timer;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function slide(dir){
+if(moving)return;
+const step=track.children[0].getBoundingClientRect().width+20;
+if(still){track.parentElement.scrollBy({left:dir*step});return}
+moving=true;
+if(dir<0){track.style.transition='none';track.prepend(track.lastElementChild);track.style.transform=`translateX(-${step}px)`;track.offsetWidth}
+track.style.transition='transform .8s ease';track.style.transform=dir>0?`translateX(-${step}px)`:'none';
+setTimeout(()=>{if(dir>0){track.style.transition='none';track.append(track.children[0]);track.style.transform='none'}moving=false},850)}
+function auto(){clearInterval(timer);if(!still)timer=setInterval(()=>{if(!document.hidden&&!track.matches(':hover'))slide(1)},4000)}
+document.querySelector('.gal-prev').onclick=()=>{slide(-1);auto()};
+document.querySelector('.gal-next').onclick=()=>{slide(1);auto()};
+auto();
+})();
+</script>
+</body>
+</html>
