@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Models | Essence Modular Homes WA</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--gold:#d9b262;--light:#f4f3ee;--dark:#1f2422}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--light);background:var(--dark)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--dark)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.slide.active{opacity:1;visibility:visible}
+.photo{position:absolute;inset:0;background-position:center;background-size:cover;transform:scale(1);filter:saturate(.7);transition:transform 1s step-end}
+.slide.active .photo{transform:scale(1.12);transition:transform 6s ease-out}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,35,35,.7),rgba(30,35,35,0) 60%),rgba(42,49,49,.55)}
+.content{position:absolute;z-index:1;left:7vw;right:7vw;bottom:13vh}
+h1,.content h2{font-size:clamp(2.6rem,8vw,8rem);line-height:1;font-weight:700;text-transform:uppercase}
+.content span{display:block;clip-path:inset(0 0 100% 0);transform:translateY(60px)}
+.content p{font-size:clamp(1rem,1.5vw,1.35rem);line-height:1.6;max-width:36em;margin-top:2vh;opacity:0;transform:translateY(40px);filter:blur(8px)}
+.active .content span{clip-path:inset(-10% 0 -10% 0);transform:none;transition:clip-path .8s .2s ease,transform .8s .2s cubic-bezier(.2,.7,.2,1)}
+.active .content p{opacity:1;transform:none;filter:none;transition:all .8s .5s cubic-bezier(.2,.7,.2,1)}
+.controls{position:absolute;z-index:2;left:7vw;bottom:5vh;display:flex;gap:12px;align-items:center}
+.controls button{cursor:pointer;border:0;background:rgba(255,255,255,.4);color:var(--light);font:500 .9rem Outfit,sans-serif}
+.dot{width:36px;height:4px}
+.dot{position:relative;overflow:hidden}
+.dot::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.dot[aria-current="true"]::after{animation:load 5s linear forwards}
+@keyframes load{to{transform:scaleX(1)}}
+header{position:fixed;top:0;left:0;right:0;z-index:10;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:space-between;padding:10px 5vw;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.15rem;line-height:1.15;color:var(--gold)}
+.brand img{height:130px;width:auto}
+@media(max-width:600px){.brand img{height:78px}}
+.brand small{display:block;font-size:.8rem;font-weight:400;color:var(--light)}
+nav{display:flex;gap:44px;font-weight:500;text-transform:uppercase}
+nav a:hover,nav a[aria-current]{color:var(--gold)}
+.menu{display:none;background:none;border:0;color:var(--light);font:500 1rem Outfit,sans-serif;cursor:pointer}
+@media(max-width:1000px){
+ header{flex-wrap:wrap}
+ .menu{display:block}
+ nav{display:none;width:100%;flex-direction:column;gap:18px;background:var(--dark);padding:20px}
+ nav.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.photo{transform:none!important}.dot[aria-current="true"]::after{animation:none;transform:none}}
+.about{background:#fff;color:var(--dark);padding:110px 7vw 90px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.about img{width:100%;height:auto;display:block}
+.about h2{font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.05;text-transform:uppercase;margin-bottom:24px}
+.eyebrow{color:#8a6420;font-weight:600;margin-bottom:12px}
+.about p{line-height:1.7;margin-bottom:16px;font-size:1.08rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+header{transition:background .3s}
+header.light{color:var(--dark);text-shadow:none}
+header.light .menu{color:var(--dark)}
+header.light nav a:hover,header.light nav a[aria-current]{color:#8a6420}
+header.light nav.open{color:var(--light)}
+.about{overflow:hidden}
+.about img.reveal{transform:translateX(-120px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.about img.reveal.in{transform:none}
+.more{display:inline-block;color:#8a6420;font-weight:600;border-bottom:2px solid var(--gold);padding-bottom:2px}
+@media(max-width:850px){.about-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal,.about img.reveal{opacity:1;transform:none}}
+.about-text>*{opacity:0;transform:translateX(120px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.about-text.in>*{opacity:1;transform:none}
+.about-text>:nth-child(2){transition-delay:.15s}
+.about-text>:nth-child(3){transition-delay:.3s}
+.about-text>:nth-child(4){transition-delay:.45s}
+.about-text>:nth-child(n+5){transition-delay:.6s}
+@media(prefers-reduced-motion:reduce){.about-text>*{opacity:1;transform:none}}
+.homes{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:185px 7vw 56px;overflow:hidden;isolation:isolate}
+.homes::before,.homes::after{content:"";position:absolute;inset:0;z-index:-1}
+.homes::before{z-index:-2;background:url("our-homes.jpg") center/cover;filter:saturate(.7);transition:transform 6s ease-out}
+.homes:has(.homes-text.in)::before{transform:scale(1.07)}
+.homes::after{background:linear-gradient(0deg,rgba(30,35,35,.6),rgba(30,35,35,0) 50%),rgba(42,49,49,.62)}
+.homes{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.homes-text{max-width:36rem;line-height:1.7;font-size:1.05rem;margin-bottom:44px}
+.homes-text .kicker{display:flex;align-items:center;gap:14px;color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:.82rem;font-weight:600}
+.kicker::before{content:"";width:44px;height:2px;background:var(--gold)}
+.homes-text h2{font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:1.05;text-transform:uppercase;margin:14px 0 20px}
+.homes-text h2 em{font-style:normal;color:var(--gold);display:block}
+.homes-text>p{margin-bottom:14px;color:#e4e5e3}
+.homes-text>*{opacity:0;transform:translateX(-90px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.homes-text.in>*{opacity:1;transform:none}
+.homes-text>:nth-child(2){transition-delay:.15s}
+.homes-text>:nth-child(3){transition-delay:.3s}
+.homes-text>:nth-child(4){transition-delay:.45s}
+.homes-text>:nth-child(5){transition-delay:.6s}
+@media(prefers-reduced-motion:reduce){.homes-text>*{opacity:1;transform:none}.homes::before{transform:none!important}}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;color:var(--dark);padding:80px 3vw 30px}
+.perk{text-align:center;padding:20px 2vw;opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.perk+.perk{border-left:1px solid #ddd}
+.perks .in{opacity:1;transform:none}
+.perk:nth-child(2){transition-delay:.15s}
+.perk:nth-child(3){transition-delay:.3s}
+.perk:nth-child(4){transition-delay:.45s}
+.perk svg{width:90px;height:90px;fill:none;stroke:#c29a45;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.perk h3{font-size:1.45rem;margin:28px 0 12px;line-height:1.3}
+.perk p{line-height:1.65}
+@media(max-width:850px){.perks{grid-template-columns:1fr 1fr}.perk:nth-child(3){border-left:0}}
+@media(max-width:500px){.perks{grid-template-columns:1fr}.perk+.perk{border-left:0;border-top:1px solid #ddd}}
+@media(prefers-reduced-motion:reduce){.perk{opacity:1;transform:none}}
+.statement{background:#fff;color:var(--dark);text-align:center;padding:100px 7vw 40px}
+.statement h2{max-width:28em;margin:auto;font-size:clamp(1.7rem,3.3vw,3.3rem);line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.statement em{font-style:normal;color:#a87c2c}
+.statement span{display:inline-block;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.statement.in span{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.statement span{opacity:1;transform:none}}
+.why{background:#fff;color:var(--dark);padding:40px 4vw 70px;overflow:hidden;text-align:center}
+.why-label{text-transform:uppercase;letter-spacing:.18em;font-weight:600;font-size:.85rem;color:#8a6420}
+.why h2{font-size:clamp(2rem,4.5vw,4rem);margin:14px 0 60px}
+.why-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:3vw;align-items:center;text-align:left}
+.why-grid img{width:100%;height:auto;opacity:0;transform:translateY(90px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.col{display:flex;flex-direction:column;gap:56px}
+.benefit{display:flex;gap:22px;opacity:0;transform:translateX(-90px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.right .benefit{transform:translateX(90px)}
+.benefit:nth-child(2){transition-delay:.2s}
+.benefit:nth-child(3){transition-delay:.4s}
+.why .benefit.in,.why-grid img.in{opacity:1;transform:none}
+.benefit b{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#f7f1e2;color:#8a6420}
+.benefit h3{font-size:1.3rem;margin:10px 0 10px}
+.benefit p{line-height:1.65}
+@media(max-width:1000px){.why-grid{grid-template-columns:1fr}.why-grid img{max-width:560px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.why .benefit,.why-grid img{opacity:1;transform:none}}
+.cta img{contain:size}
+.cta{display:grid;grid-auto-rows:400px;grid-template-columns:1fr 1fr;gap:3vw;background:#fff;color:var(--dark);padding:40px 6vw;overflow:hidden}
+.cta img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center top;opacity:0;transform:translateX(-240px);transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.cta-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 3vw;border:1px solid #e6e2d8;border-right:0;opacity:0;transform:translateY(70px);transition:opacity 1s .2s ease,transform 1s .2s ease}
+.cta img.in,.cta-card.in{opacity:1;transform:none}
+.cta svg{width:60px;height:60px;fill:none;stroke:#c29a45;stroke-width:2;stroke-linejoin:round}
+.cta h2{font-size:clamp(1.6rem,2.6vw,2.4rem);margin:14px 0 10px}
+.cta p{line-height:1.7;max-width:32em}
+@media(max-width:850px){.cta{grid-template-columns:1fr}.cta{grid-auto-rows:auto}.cta img{contain:none;height:300px}}
+@media(prefers-reduced-motion:reduce){.cta img,.cta-card{opacity:1;transform:none}}
+.contact-btn{background:var(--gold);color:var(--dark);font-weight:600;padding:13px 34px;margin-top:22px;transition:background .3s,color .3s}
+.contact-btn:hover{background:var(--dark);color:var(--light)}
+.foot{background:var(--dark);padding:60px 7vw 24px;line-height:1.7}
+.foot-grid{display:grid;grid-template-columns:1.3fr .8fr 1.2fr;gap:40px}
+.foot img{height:110px;width:auto;margin-bottom:14px}
+.foot h3{color:var(--gold);margin-bottom:12px}
+.foot-grid a{display:block;padding:3px 0;overflow-wrap:anywhere}
+.foot a:hover{color:var(--gold)}
+.copy{margin-top:40px;padding-top:20px;text-align:center;font-size:.9rem}
+@media(max-width:750px){.foot-grid{grid-template-columns:1fr;text-align:center}}
+nav{margin-left:auto}
+.social{display:flex;gap:12px}
+.social a{width:36px;height:36px;display:grid;place-items:center;font-size:1.35rem;transition:color .3s}
+.social a:hover{color:var(--gold)}
+@media(max-width:1200px) and (min-width:1001px){header nav{gap:24px}}
+@media(max-width:1000px){.social{margin-left:auto}header nav{order:3;margin-left:0}}
+@media(min-width:1001px){header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;row-gap:14px;align-content:center}header .brand{grid-column:1;grid-row:1/3}header .social{grid-column:2;grid-row:1;justify-self:end;align-self:end}header nav{grid-column:2;grid-row:2;justify-self:end;align-self:start}}
+@media(max-width:1000px){header{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:8px;align-items:center}header .brand{grid-column:1;grid-row:1/3;min-width:0}header .social{grid-column:2;grid-row:1;justify-self:end}header .menu{grid-column:2;grid-row:2;justify-self:end}header nav{grid-column:1/-1;grid-row:3}}
+@media(min-width:1001px){header .social{align-self:start;margin-top:4px}}
+@keyframes headUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+header .brand,header .menu,header nav a,header .social a{animation:headUp .7s ease-out backwards}
+header nav a{display:inline-block}
+header .menu{animation-delay:.15s}
+header nav a:nth-child(1){animation-delay:.15s}
+header nav a:nth-child(2){animation-delay:.25s}
+header nav a:nth-child(3){animation-delay:.35s}
+header nav a:nth-child(4){animation-delay:.45s}
+header nav a:nth-child(5){animation-delay:.55s}
+header nav a:nth-child(6){animation-delay:.6s}
+header .social a:nth-child(1){animation-delay:.65s}
+header .social a:nth-child(2){animation-delay:.75s}
+header .social a:nth-child(3){animation-delay:.85s}
+@media(prefers-reduced-motion:reduce){header .brand,header .menu,header nav a,header .social a{animation:none}}
+.foot-slide{overflow:hidden;margin:40px -7vw 10px}
+.foot-slide>div{display:flex;width:260%;animation:footSlide 11s linear infinite}
+.foot-slide svg{display:block;width:50%;height:auto;font-weight:700;font-size:70px;fill:rgba(255,255,255,.16)}
+@keyframes footSlide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.foot-slide>div{animation:none}}
+.home-features{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5vw;list-style:none}
+.home-features li{line-height:1.6;opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.home-features li.in{opacity:1;transform:none}
+.home-features li:nth-child(2){transition-delay:.15s}
+.home-features li:nth-child(3){transition-delay:.3s}
+.home-features li:nth-child(4){transition-delay:.45s}
+.home-features h3{font-size:1.15rem;margin-bottom:6px}
+.home-features p{color:#d5d7d5;font-size:.98rem}
+@media(max-width:850px){.home-features{grid-template-columns:1fr 1fr;gap:28px 20px}}
+@media(max-width:480px){.home-features{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.home-features li{opacity:1;transform:none;transition:none}}
+.showcase{background:#f3f4ee;color:var(--dark);padding:80px 4vw;display:grid;gap:40px;overflow:hidden}
+.show-row{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.show-row img{width:100%;height:100%;min-height:380px;object-fit:cover;opacity:0;transform:translateY(60px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.show-card{background:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;padding:40px 4vw;line-height:1.7}
+.show-card h3{font-size:clamp(1.5rem,2.2vw,2rem);margin-bottom:16px}
+.show-card p{max-width:32em;margin-bottom:12px}
+.show-card>*{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.show-card>:nth-child(2){transition-delay:.2s}
+.show-card>:nth-child(3){transition-delay:.4s}
+.show-row img.in,.show-card>.in{opacity:1;transform:none}
+@media(max-width:850px){.show-row{grid-template-columns:1fr;gap:0}.show-row img{min-height:0;height:300px}}
+@media(prefers-reduced-motion:reduce){.show-row img,.show-card>*{opacity:1;transform:none;transition:none}}
+.gallery{background:#fff;padding:60px 4vw 20px}
+.gal-window{overflow:hidden}
+.gal-track{display:flex;gap:20px}
+.gal-track img{flex:0 0 calc((100% - 40px)/3);width:calc((100% - 40px)/3);aspect-ratio:3/4;object-fit:cover}
+@media(max-width:850px){.gal-track img{flex-basis:calc((100% - 20px)/2);width:calc((100% - 20px)/2)}}
+@media(max-width:550px){.gal-track img{flex-basis:100%;width:100%}}
+@media(prefers-reduced-motion:reduce){.gal-window{overflow-x:auto}}
+.gal-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--dark);background:none;color:var(--dark);cursor:pointer;transition:background .3s,border-color .3s}
+.gal-nav button:hover{background:var(--gold);border-color:var(--gold)}
+.show-row img,.cta img,.gal-track img{clip-path:inset(0)}
+.show-row img{transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),scale .5s ease,clip-path .5s ease}
+.cta img{transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1),scale .5s ease,clip-path .5s ease}
+.gal-track img{transition:scale .5s ease,clip-path .5s ease}
+.show-row img:hover,.cta img:hover,.gal-track img:hover{scale:1.08;clip-path:inset(3.7%)}
+@media(prefers-reduced-motion:reduce){.show-row img,.cta img,.gal-track img{transition:none}}
+.menu span{display:block;height:3px;width:30px;margin:6px 0 6px auto;border-radius:3px;background:currentColor}
+.menu span:nth-child(2){width:18px}
+.menu{padding:4px 0}
+.menu span{transition:width .3s ease,background .3s ease}
+.menu:hover span,.menu:focus-visible span{background:var(--gold)}
+.menu:hover span:nth-child(1),.menu:hover span:nth-child(3),.menu:focus-visible span:nth-child(1),.menu:focus-visible span:nth-child(3){width:18px}
+.menu:hover span:nth-child(2),.menu:focus-visible span:nth-child(2){width:30px}
+@media(max-width:600px){.social{gap:8px}.social a{width:30px;height:30px;font-size:1.1rem}}
+@media(max-width:1000px){
+header nav,header nav.open{display:flex;position:absolute;top:100%;left:5vw;right:5vw;width:auto}
+header nav,header.light nav{color:var(--light)}
+header nav{opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+header nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+header nav a{opacity:0;translate:0 14px;transition:opacity .25s ease,translate .25s ease,color .3s}
+header nav.open a{opacity:1;translate:0 0;transition:opacity .4s ease,translate .4s ease,color .3s}
+header nav.open a:nth-child(1){transition-delay:.08s}
+header nav.open a:nth-child(2){transition-delay:.13s}
+header nav.open a:nth-child(3){transition-delay:.18s}
+header nav.open a:nth-child(4){transition-delay:.23s}
+header nav.open a:nth-child(5){transition-delay:.28s}
+header nav.open a:nth-child(6){transition-delay:.33s}
+}
+.hero .slide.active .photo{transform:none;transition:none;animation:slowZoom 18s cubic-bezier(.25,.1,.25,1) forwards;will-change:transform}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.hero .slide.active .photo{animation:none}}
+.hero .content h1,.hero .content p{opacity:1;transform:none;filter:none;text-shadow:0 1px 8px rgba(0,0,0,.6);animation:headUp .9s ease-out backwards}
+.hero .content p{animation-delay:.25s}
+@media(prefers-reduced-motion:reduce){.hero .content h1,.hero .content p{animation:none}}
+.who{display:grid;grid-template-columns:1fr 1.4fr;gap:8vw;align-items:start;background:#fff;color:var(--dark);padding:150px 6vw 90px;overflow:hidden}
+.who h2{font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;margin-bottom:34px}
+.who h2 em{font-style:normal;color:#8a6238}
+.who p{line-height:1.95;color:#4d5451;margin-bottom:22px;font-size:1.05rem}
+.frame{position:relative;padding:0 0 44px 60px}
+.frame::before{content:"";position:absolute;left:0;right:45px;top:50px;bottom:0;border:1px solid #ddd8cd}
+.frame img{position:relative;display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:50% 78%}
+.frame figcaption{position:absolute;right:45px;bottom:0;background:#fff;padding:36px 60px;letter-spacing:.3em;text-transform:uppercase;box-shadow:0 14px 36px rgba(0,0,0,.08)}
+.side{padding-left:60px;margin-top:40px}
+.tags{display:flex;flex-wrap:wrap;gap:20px 30px;list-style:none;margin-top:28px}
+.tags li{border-top:1px solid #d5d0c4;padding-top:18px;color:#8a6238;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.who{grid-template-columns:1fr;padding:80px 7vw}}
+@media(max-width:600px){.frame{padding:0 0 30px 18px}.frame::before{right:16px;top:24px}.frame img{aspect-ratio:4/3}.frame figcaption{right:16px;padding:18px 22px;font-size:.8rem}.side{padding-left:0}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* one paragraph style everywhere */
+p:not(.eyebrow):not(.why-label):not(.kicker):not(.copy),.home-features p,.foot-grid a{font-family:Outfit,system-ui,sans-serif;font-weight:400;font-size:1.05rem;line-height:1.95;letter-spacing:0}
+.about p:not(.eyebrow),.perk p,.benefit p,.show-card p,.cta p,.who p{color:#4d5451}
+@media(max-width:750px){.foot-grid{text-align:left}.foot-grid img{display:block}.copy{text-align:left}}
+.mission{background:#f3f4ee;color:var(--dark);padding:100px 6vw;overflow:hidden}
+.mission h2{text-align:center;font-size:clamp(2.2rem,4.2vw,3.8rem);font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.mission h2 em{font-style:normal;color:#8a6238}
+.mission p,.mission .intro{color:#4d5451}
+.mission .intro{max-width:44rem;text-align:center;margin:18px auto 64px}
+.mv{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;margin-bottom:56px}
+.mv figure{overflow:hidden}
+.mv img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s ease}
+.mv:hover img{transform:scale(1.05)}
+.mv-card{position:relative;background:#fff;padding:48px 4vw;margin-left:-70px;box-shadow:0 18px 44px rgba(0,0,0,.08)}
+.mv-card h3{font-size:1.5rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;color:#8a6238}
+.mv.flip{grid-template-columns:1fr 1.15fr}
+.mv.flip figure{order:2}
+.mv.flip .mv-card{margin:0 -70px 0 0;z-index:1}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px}
+.goals>div{border-top:1px solid #cfc9bc;padding-top:22px}
+.goals h3{font-size:1rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6238;margin-bottom:8px}
+@media(max-width:850px){.mission{padding:70px 7vw}.mv,.mv.flip{grid-template-columns:1fr}.mv.flip figure{order:0}.mv-card,.mv.flip .mv-card{margin:-30px 14px 0;padding:30px 22px;z-index:1}.goals{grid-template-columns:1fr;gap:24px}}
+.mv-card p+p{margin-top:14px}
+.mv figure.reveal,.mv.flip .mv-card.reveal{transform:translateX(-140px)}
+.mv .mv-card.reveal,.mv.flip figure.reveal{transform:translateX(140px)}
+.mv figure.reveal,.mv .mv-card.reveal{transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mv .mv-card.reveal{transition-delay:.2s}
+.mv figure.reveal.in,.mv .mv-card.reveal.in,.mv.flip figure.reveal.in,.mv.flip .mv-card.reveal.in{transform:none}
+.goals>div:nth-child(2){transition-delay:.15s}
+.goals>div:nth-child(3){transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){.mv figure.reveal,.mv .mv-card.reveal,.mv.flip figure.reveal,.mv.flip .mv-card.reveal{transform:none;transition:none}}
+.choose{background:#252a2b;color:var(--light);padding:100px 6vw;overflow:hidden}
+.choose h2{font-size:clamp(2.2rem,4.2vw,3.8rem);font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;text-align:center}
+.choose h2 em{font-style:normal;color:var(--gold)}
+.choose p{color:#d5d7d5}
+.choose .intro{max-width:42rem;margin:18px auto 60px;text-align:center}
+.choose-pics{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-bottom:56px}
+.choose-pics figure{overflow:hidden;height:clamp(260px,34vw,480px)}
+.choose-pics img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .8s ease}
+.choose-pics figure:hover img{scale:1.06}
+.choose-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.choose-grid>div{background:rgba(255,255,255,.05);padding:34px 26px}
+.choose-grid b{display:block;font-size:2.4rem;font-weight:400;color:var(--gold);margin-bottom:14px}
+.choose-grid h3{font-size:1.2rem;margin-bottom:10px}
+.choose-pics .reveal:first-child{transform:translateX(-140px)}
+.choose-pics .reveal:last-child{transform:translateX(140px)}
+.choose-pics .reveal.in{transform:none}
+.choose-grid>div:nth-child(2){transition-delay:.15s}
+.choose-grid>div:nth-child(3){transition-delay:.3s}
+.choose-grid>div:nth-child(4){transition-delay:.45s}
+@media(max-width:1000px){.choose-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.choose{padding:70px 7vw}.choose-pics,.choose-grid{grid-template-columns:1fr}.choose-pics figure{height:260px}}
+@media(prefers-reduced-motion:reduce){.choose-pics .reveal:first-child,.choose-pics .reveal:last-child{transform:none}}
+.choose{--gap:24px}
+.choose>*{max-width:1280px;margin-left:auto;margin-right:auto}
+.choose .choose-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:end;margin-bottom:44px}
+.choose .choose-head h2{text-align:left}
+.choose .choose-head .intro{text-align:left;max-width:none;margin:0}
+.choose .choose-pics{grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:var(--gap)}
+.choose .choose-pics figure{height:auto;aspect-ratio:4/3}
+.choose-pics figure:first-child img{object-position:50% 55%}
+.choose-pics figure:last-child img{object-position:50% 62%}
+.choose .choose-grid{gap:var(--gap)}
+@media(max-width:850px){.choose .choose-head{grid-template-columns:1fr;gap:14px}}
+@media(max-width:600px){.choose{--gap:16px}.choose .choose-pics{grid-template-columns:1fr}}
+.choose .choose-grid{margin-top:56px;align-items:start;padding-bottom:50px}
+.choose-grid>div{background:none;padding:0;text-align:center}
+.choose-grid>div:nth-child(even){position:relative;top:50px}
+.choose-grid b{font-size:clamp(5rem,9vw,8rem);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gold);margin-bottom:.1em;transition:color .5s,translate .5s}
+.choose-grid h3{position:relative;font-size:1.12rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;text-shadow:0 2px 10px #252a2b}
+.choose-grid p{max-width:18em;margin:auto}
+.choose-grid>div:hover b{color:var(--gold);translate:0 -8px}
+@media(max-width:850px){.choose .choose-grid{margin-top:44px;padding-bottom:0;row-gap:44px}.choose-grid>div:nth-child(even){top:0}}
+</style>
+<style>
+.who{overflow:hidden}
+.who figure.frame.reveal{transform:translateX(140px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.who figure.frame.reveal.in{transform:none}
+@media(prefers-reduced-motion:reduce){.who figure.frame.reveal{opacity:1;transform:none;transition:none}}
+</style>
+<style>
+.quality h2{text-transform:uppercase;letter-spacing:.08em;line-height:1.15}
+.quality h2 em{font-style:normal;color:#8a6238}
+</style>
+<style>
+body,body *{font-family:Outfit,system-ui,sans-serif}
+h1,h2,h3,h4,p,li,a,figcaption,button,nav{font-weight:400!important}
+p,li{font-size:1.05rem!important;line-height:1.95!important}
+.quality p,.mission p{color:#4d5451}
+</style>
+<style>
+section.choose,section.slides{background:#fff;color:var(--dark)}
+section.choose p{color:#4d5451}
+section.choose h2 em,section.slides h2 em{color:#8a6238}
+section.choose .choose-grid h3{text-shadow:none}
+section.choose .choose-grid b{-webkit-text-stroke-color:#8a6238}
+section.choose .choose-grid>div:hover b{color:#8a6238}
+section.slides .slides-btns button{border-color:#8a6238;color:#8a6238}
+section.slides .slides-btns button:hover{background:#8a6238;color:#fff}
+</style>
+<style>
+section.slides .slides-btns{gap:18px}
+section.slides .slides-btns button{width:72px;height:72px;padding:0;display:grid;place-items:center;border:1px solid #1f2422;background:none;color:#1f2422}
+section.slides .slides-btns button:hover{background:#1f2422;color:#fff}
+</style>
+<style>
+section.slides h2{text-align:left;margin:0 0 14px}
+section.slides .slides-intro{max-width:40rem;margin:0 0 40px;color:#4d5451}
+</style>
+<style>
+section.slides{padding-bottom:30px}
+section.banner{padding:20px 6vw 50px}
+section.banner .banner-wrap{border-top:0;padding-top:0}
+section.banner a.banner-btn{padding:12px 28px;font-size:.85rem;letter-spacing:.12em}
+</style>
+<style>
+section.slides .slides-btns{gap:12px}
+section.slides .slides-btns button{width:46px;height:46px}
+section.slides .slides-btns svg{width:16px;height:16px}
+</style>
+<style>
+header .brand img{height:76px;width:auto}
+.foot .foot-grid img{height:72px;width:auto}
+@media(max-width:700px){header .brand img{height:54px}.foot .foot-grid img{height:62px}}
+</style>
+<style>.foot .foot-name{font-size:1.3rem;font-weight:700;color:var(--gold);margin:4px 0 8px}</style>
+<style>header .brand img{margin-top:18px}@media(max-width:700px){header .brand img{margin-top:8px}}</style>
+<style>header nav a:nth-child(7){animation-delay:.65s}header nav.open a:nth-child(7){transition-delay:.38s}@media(min-width:1001px){header nav{gap:clamp(26px,3.4vw,48px);white-space:nowrap}}</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="brand" href="index.html#home">
+      <img src="logo.png" alt="Essence Modular Homes WA">
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav">
+      <a href="index.html#home">Home</a>
+      <a href="about.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="ourmodel.html" aria-current="page">Our Models</a>
+      <a href="process.html">Process</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <div class="slide active">
+    <div class="photo" style="background-image:url(model/ourmodel-hero.png);background-position:center 52%"></div>
+    <div class="content"><h1>Our<br>models</h1><p>Explore our expandable container homes, designed to suit your space, style and budget.</p></div>
+  </div>
+</section>
+
+<style>
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;background:#fff;color:var(--dark);padding:150px 6vw 90px}
+.intro h2{font-size:clamp(2.2rem,4.2vw,3.8rem);line-height:1.15;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.intro p{line-height:1.9;color:#4d5451;margin-bottom:18px}
+.intro img{display:block;width:100%;height:auto}
+.intro{overflow:hidden}
+.intro img.reveal{opacity:0;transform:translateY(60px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.intro img.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.intro img.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:850px){.intro{grid-template-columns:1fr;gap:28px;padding:90px 7vw 60px}}
+</style>
+<section class="intro">
+  <div class="reveal">
+    <h2>More than houses, we create homes</h2>
+    <p>We don&rsquo;t just build houses; we create homes. With our expertise, we strive to make the world a better place.</p>
+    <p>As a leading manufacturer, we turn expandable container houses into real homes, serving more people and benefiting society.</p>
+    <p>With care and dedication, we build safer, more comfortable living spaces for everyone.</p>
+  </div>
+  <img class="reveal" src="model/ourmodel-intro.png" alt="White expandable container house with black frame on a paved yard">
+</section>
+
+<style>
+.model{background:#f4f3ee;color:var(--dark);padding:110px 6vw 90px;overflow:hidden}
+.model h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.15;letter-spacing:.06em;text-transform:uppercase;text-align:center;margin-bottom:56px}
+.model-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center}
+.model img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;mix-blend-mode:multiply}
+.swatches{display:flex;gap:12px;margin-bottom:20px}
+.swatches span{width:34px;height:34px;border:1px solid #c9c7bd}
+.model h2 .size{color:#8a6238;font-size:1.6em;font-weight:700!important;margin-right:.1em}
+.model h3{font-size:1.5rem;margin-bottom:14px;color:#8a6238}
+.model dl div{display:grid;grid-template-columns:11rem 1fr;gap:16px;padding:9px 0;border-bottom:1px solid #d8d6cc;line-height:1.5}
+.model img.reveal{opacity:0;transform:translateY(60px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.model img.reveal.in{opacity:1;transform:none}
+.model-grid{grid-template-columns:1fr 1fr}
+.model dl{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.model dl div{display:block;padding:6px 0;line-height:1.35;font-size:.92rem}
+.model dt{color:#8a6238}
+@media(max-width:900px){.model{padding:70px 7vw}.model-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:500px){.model dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.model img.reveal{opacity:1;transform:none;transition:none}}
+.model-stage{position:relative}
+.swap{transition:opacity .35s ease,translate .35s ease}
+.model-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.model-nav p{margin:0;text-align:center;font-size:1.1rem;color:#8a6238}
+.model-arrow{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--dark);color:#fff;cursor:pointer;transition:background .3s,color .3s,scale .3s}
+.model-arrow:hover{background:var(--gold);color:var(--dark);scale:1.08}
+</style>
+<section class="model">
+  <h2 class="reveal"><span class="size">20ft</span> expandable container house</h2>
+  <div class="model-stage">
+  <div class="model-grid" aria-live="polite">
+    <div>
+      <div class="swap">
+      <div class="swatches" role="img" aria-label="Colours: black and white"><span style="background:#12120f"></span><span style="background:#fff"></span></div>
+      <img class="reveal" src="model/model-20ft-black-white.png" alt="Front view of the 20ft expandable container house in black and white">
+      </div>
+      <div class="model-nav">
+      <button type="button" class="model-arrow prev" aria-label="Previous model"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <p>Shift to see more colours</p>
+      <button type="button" class="model-arrow next" aria-label="Next model"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 class="swap">Black and white</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>.model.trailer{background:#fff}</style>
+<section class="model trailer">
+  <h2 class="reveal"><span class="size">20ft</span> trailer house</h2>
+  <div class="model-stage">
+  <div class="model-grid" aria-live="polite">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: black and yellow"><span style="background:#12120f"></span><span style="background:#e8d59a"></span></div>
+      <img class="reveal swap" src="model/trailer-house-black-yellow.png" alt="Black and yellow expandable house with steps, beside its trailer frame">
+    <div class="model-nav">
+      <button type="button" class="model-arrow prev" aria-label="Previous trailer"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <p>Shift to see more colours</p>
+      <button type="button" class="model-arrow next" aria-label="Next trailer"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 class="swap">Black and yellow</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="model terrace">
+  <h2 class="reveal"><span class="size">20ft</span> roof terrace house</h2>
+  <div class="model-stage">
+  <div class="model-grid" aria-live="polite">
+    <div>
+      <div class="swatches" role="img" aria-label="Colour: white"><span style="background:#fff"></span><span style="background:#fff"></span></div>
+      <img class="reveal swap" src="model/terrace-house-white.png" alt="White 20ft house with a covered terrace, railing and front steps">
+    <div class="model-nav">
+      <button type="button" class="model-arrow prev" aria-label="Previous terrace model"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <p>Shift to see more colours</p>
+      <button type="button" class="model-arrow next" aria-label="Next terrace model"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 class="swap">White</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>.model.staircase{background:#fff}.model.staircase img{margin:auto}</style>
+<section class="model staircase">
+  <h2 class="reveal"><span class="size">20ft</span> roof staircase house</h2>
+  <div class="model-stage">
+  <div class="model-grid" aria-live="polite">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: white and wood grain"><span style="background:#fff"></span><span style="background:#a25a30"></span></div>
+      <img class="reveal swap" src="model/staircase-house-white-wood.png" alt="20ft house with a pitched roof, white frame, wood grain walls and front staircase">
+    <div class="model-nav">
+      <button type="button" class="model-arrow prev" aria-label="Previous staircase model"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <p>Shift to see more colours</p>
+      <button type="button" class="model-arrow next" aria-label="Next staircase model"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 class="swap">White and wood grain</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="model large">
+  <h2 class="reveal"><span class="size">30ft</span> &amp; <span class="size">40ft</span> expandable house</h2>
+  <div class="model-stage">
+  <div class="model-grid" aria-live="polite">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: black and cream"><span style="background:#12120f"></span><span style="background:#ece4d6"></span></div>
+      <img class="reveal swap" src="model01/30ft-40ft/expandable-house-30ft-40ft.png" alt="Large expandable house with cream cladding, black frame and glass double doors" loading="lazy">
+    <div class="model-nav">
+      <button type="button" class="model-arrow prev" aria-label="Previous large model"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <p>Shift to see more colours</p>
+      <button type="button" class="model-arrow next" aria-label="Next large model"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 class="swap">Black and cream (40ft)</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L11800 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L11800 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>.model.studio{background:#fff}</style>
+<section class="model studio">
+  <h2 class="reveal"><span class="size">20ft</span> &amp; <span class="size">40ft</span> studio</h2>
+  <div class="model-stage">
+  <div class="model-grid" aria-live="polite">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: charcoal and grey"><span style="background:#3a3d44"></span><span style="background:#7d8085"></span></div>
+      <img class="reveal swap" src="model01/studio/studio-20ft-glass-wall-charcoal.png" alt="Charcoal grey studio with glass curtain walls and double doors" loading="lazy">
+    <div class="model-nav">
+      <button type="button" class="model-arrow prev" aria-label="Previous studio"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <p>Shift to see more models</p>
+      <button type="button" class="model-arrow next" aria-label="Next studio"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3>Glass curtain wall, charcoal grey (20ft)</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="model double-level">
+  <h2 class="reveal"><span class="size">Double level</span> expandable folding house</h2>
+  <div class="model-stage">
+  <div class="model-grid">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: black and grey"><span style="background:#12120f"></span><span style="background:#a7a8ab"></span></div>
+      <img class="reveal" src="model01/double-level/double-level-house-black-grey.png" alt="Two-storey grey house with black frame, outside staircase and balconies" loading="lazy">
+    </div>
+    <div class="reveal">
+      <h3>Black and grey (20ft)</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>.model.large-terrace{background:#fff}</style>
+<section class="model large-terrace">
+  <h2 class="reveal"><span class="size">Large terrace</span> expandable folding house</h2>
+  <div class="model-stage">
+  <div class="model-grid">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: white and brown"><span style="background:#fff"></span><span style="background:#8c7b6b"></span></div>
+      <img class="reveal" src="model01/large-terrace/large-terrace-house-white-brown.png" alt="Brown house with a grey roof, white frame and large covered terrace with railing" loading="lazy">
+    </div>
+    <div class="reveal">
+      <h3>White and brown (20ft)</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W6540 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>.model.sliding-out .model-grid{grid-template-columns:1fr;gap:36px;max-width:1200px;margin:auto}.model.sliding-out img{aspect-ratio:auto}</style>
+<section class="model sliding-out">
+  <h2 class="reveal"><span class="size">Sliding out</span> expandable house</h2>
+  <div class="model-stage">
+  <div class="model-grid">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: black and grey"><span style="background:#12120f"></span><span style="background:#5d626a"></span></div>
+      <img class="reveal" src="model01/sliding-out/sliding-out-house-black-grey.png" alt="Front and rear views of a grey sliding out house with a black frame" loading="lazy">
+    </div>
+    <div class="reveal">
+      <h3>Black and grey (20ft)</h3>
+      <dl>
+      <div><dt>Expanded size</dt><dd>L5900 × W4380 × H2530 mm</dd></div>
+      <div><dt>Folded size</dt><dd>L5900 × W2220 × H2530 mm</dd></div>
+      <div><dt>Internal height</dt><dd>2260 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>.model.apple-pod{background:#fff}.model.apple-pod .model-grid{grid-template-columns:1fr;gap:36px;max-width:1200px;margin:auto}.model.apple-pod img{aspect-ratio:auto}</style>
+<section class="model apple-pod">
+  <h2 class="reveal"><span class="size">Apple pod</span> with cladding</h2>
+  <div class="model-stage">
+  <div class="model-grid">
+    <div>
+      <div class="swatches" role="img" aria-label="Colours: white, grey and blue"><span style="background:#fff"></span><span style="background:#b9bfbf"></span><span style="background:#3f5f82"></span></div>
+      <img class="reveal" src="model01/apple-pod/apple-pod-white.png" alt="Front glass wall and rear windows of a white rounded Apple pod" loading="lazy">
+    </div>
+    <div class="reveal">
+      <h3>White (20ft)</h3>
+      <dl>
+      <div><dt>Size</dt><dd>L5900 × W2200 × H2480 mm</dd></div>
+      <div><dt>Internal height</dt><dd>2260 mm</dd></div>
+      <div><dt>Steel structure</dt><dd>3mm hot galvanised steel structure with 4 corner casts</dd></div>
+      <div><dt>Wall panel</dt><dd>50/75/100 mm EPS, rock wool or PU sandwich panel</dd></div>
+      <div><dt>Wall colour</dt><dd>White, charcoal, grey or customised</dd></div>
+      <div><dt>Roof</dt><dd>Galvanised steel plate or FRP (glass fibre reinforced plastic)</dd></div>
+      <div><dt>Door</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Window</dt><dd>Steel or aluminium frame</dd></div>
+      <div><dt>Floor</dt><dd>Fireproof panel with 18mm PVC grain board</dd></div>
+      <div><dt>Bathroom</dt><dd>Premium, standard or customised</dd></div>
+      <div><dt>Floor load</dt><dd>250 kg/sqm</dd></div>
+      <div><dt>Electricity</dt><dd>3C/CE/CL/SAA standard, with distribution box, lights, switches and sockets</dd></div>
+      <div><dt>Wind resistance</dt><dd>Level 11</dd></div>
+      <div><dt>Earthquake resistance</dt><dd>Level 8</dd></div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+.models-cta{background:var(--dark);color:var(--light);border-bottom:1px solid #3a403d;padding:80px 6vw}
+.models-cta-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:32px}
+.models-cta h2{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.2;margin:0 0 12px}
+.models-cta p{max-width:58ch;line-height:1.6;margin:0}
+.models-cta a{background:var(--gold);color:var(--dark);padding:16px 36px;border-radius:40px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .3s}
+.models-cta a:hover{background:#fff}
+.models-cta a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<section class="models-cta">
+  <div class="models-cta-inner reveal">
+    <div>
+      <h2>Found a model you like?</h2>
+      <p>Tell us the size, colour and layout you have in mind, and our team will help you plan your modular home in Western Australia.</p>
+    </div>
+    <a href="contact.html">Contact us</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div><img src="logo.png" alt="Essence Modular Homes WA"><p class="foot-name">Essence Modular Homes WA</p><p>Modular Homes &bull; Western Australia<br>A space for all.</p></div>
+    <div><h3>Explore</h3><a href="index.html#home">Home</a><a href="about.html">About</a><a href="service.html">Services</a><a href="ourmodel.html" aria-current="page">Our Models</a><a href="process.html">Process</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div>
+    <div><h3>Get in touch</h3><a href="mailto:essence.modularhomeswa@gmail.com">essence.modularhomeswa@gmail.com</a><a href="tel:+61469947953">+61 469 947 953</a><p>Western Australia</p></div>
+  </div>
+  <div class="foot-slide" aria-hidden="true"><div><svg viewBox="0 0 1040 80"><text x="0" y="62" textLength="1000" lengthAdjust="spacingAndGlyphs">ESSENCE MODULAR HOMES WA</text></svg><svg viewBox="0 0 1040 80"><text x="0" y="62" textLength="1000" lengthAdjust="spacingAndGlyphs">ESSENCE MODULAR HOMES WA</text></svg></div></div>
+  <p class="copy">&copy; 2026 Essence Modular Homes WA. All rights reserved.</p>
+</footer>
+<script>
+
+const b=document.querySelector('.menu'),n=document.getElementById('nav');
+b.onclick=()=>b.setAttribute('aria-expanded',n.classList.toggle('open'));
+n.onclick=e=>{if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded',false)}};
+const head=document.querySelector('header');
+const onScroll=()=>{const y=head.offsetHeight/2;head.classList.toggle('light',[...document.querySelectorAll('.model,.intro,.who,.mission,.choose,.quality,.slides,.banner')].some(el=>{const r=el.getBoundingClientRect();return r.top<y&&r.bottom>y}))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+(()=>{
+const models=[
+ {name:'Black and white',img:'model/model-20ft-black-white.png',color:'#fff'},
+ {name:'Black and wood grain',img:'model/model-20ft-black-wood.png',color:'#a25a30'},
+ {name:'Black and grey',img:'model/model-20ft-black-grey.png',color:'#4d4e50'},
+ {name:'White and grey',img:'model/model-20ft-white-grey.png',base:'#fff',color:'#6b6c70'},
+ {name:'White and wood grain',img:'model/model-20ft-white-wood.png',base:'#fff',color:'#a25a30'},
+ {name:'Grey and white',img:'model/model-20ft-grey-white.png',base:'#97999c',color:'#fff'},
+ {name:'Black and grey cladding',img:'model/model-20ft-black-grey-cladding.png',color:'#646a72'},
+ {name:'Black and light grey cladding',img:'model/model-20ft-black-light-grey-cladding.png',color:'#adafb2'},
+ {name:'Black and wood cladding',img:'model/model-20ft-black-wood-cladding.png',color:'#7a4b2c'},
+ {name:'Black and light wood cladding',img:'model/model-20ft-black-light-wood-cladding.png',color:'#c2774a'},
+ {name:'Black and cream cladding',img:'model/model-20ft-black-cream-cladding.png',color:'#e2c689'},
+ {name:'Black, wood grain and white',img:'model/model-20ft-black-wood-cream.png',color:'#c8622f',extra:'#fff'}
+];
+models.forEach(m=>new Image().src=m.img);
+const box=document.querySelector('.model-grid'),img=box.querySelector('img'),title=box.querySelector('h3'),sw=box.querySelector('.swatches'),parts=box.querySelectorAll('.swap');
+let i=0,busy=false;
+const go=d=>{
+ if(busy)return;busy=true;
+ parts.forEach(e=>{e.style.opacity=0});
+ setTimeout(()=>{
+  i=(i+d+models.length)%models.length;
+  const m=models[i];
+  img.src=m.img;img.alt='View of the 20ft expandable container house in '+m.name.toLowerCase();
+  title.textContent=m.name;
+  
+  sw.replaceChildren(...[m.base||'#12120f',m.color,m.extra].filter(Boolean).map(c=>{const e=document.createElement('span');e.style.background=c;return e}));
+  sw.setAttribute('aria-label','Colours: '+m.name.toLowerCase());
+  parts.forEach(e=>e.style.opacity=1);
+  busy=false;
+ },350);
+};
+document.querySelector('.model-arrow.prev').onclick=()=>go(-1);
+document.querySelector('.model-arrow.next').onclick=()=>go(1);
+})();
+</script>
+<script>
+(()=>{
+const list=[
+ {name:'Black and yellow',img:'model/trailer-house-black-yellow.png',color:'#e8d59a'},
+ {name:'Black and grey',img:'model/trailer-house-black-grey.png',color:'#a9abb0'}
+];
+list.forEach(m=>new Image().src=m.img);
+const box=document.querySelector('.trailer .model-grid'),img=box.querySelector('img'),title=box.querySelector('h3'),sw=box.querySelector('.swatches');
+let i=0,busy=false;
+const go=d=>{
+ if(busy)return;busy=true;
+ [img,title,sw].forEach(e=>{e.style.transition='opacity .3s ease';e.style.opacity=0});
+ setTimeout(()=>{
+  i=(i+d+list.length)%list.length;
+  const m=list[i];
+  img.src=m.img;img.alt=m.name+' trailer house beside its trailer';
+  title.textContent=m.name;
+  sw.lastElementChild.style.background=m.color;
+  sw.setAttribute('aria-label','Colours: '+m.name.toLowerCase());
+  [img,title,sw].forEach(e=>e.style.opacity=1);
+  busy=false;
+ },300);
+};
+box.querySelector('.prev').onclick=()=>go(-1);
+box.querySelector('.next').onclick=()=>go(1);
+})();
+</script>
+<script>
+(()=>{
+const list=[
+ {name:'White',img:'model/terrace-house-white.png',base:'#fff',color:'#fff'},
+ {name:'Black and white',img:'model/terrace-house-black-white.png',base:'#12120f',color:'#fff'}
+];
+list.forEach(m=>new Image().src=m.img);
+const box=document.querySelector('.terrace .model-grid'),img=box.querySelector('img'),title=box.querySelector('h3'),sw=box.querySelector('.swatches');
+let i=0,busy=false;
+const go=d=>{
+ if(busy)return;busy=true;
+ [img,title,sw].forEach(e=>{e.style.transition='opacity .3s ease';e.style.opacity=0});
+ setTimeout(()=>{
+  i=(i+d+list.length)%list.length;
+  const m=list[i];
+  img.src=m.img;img.alt=m.name+' 20ft house with a covered terrace and front steps';
+  title.textContent=m.name;
+  sw.firstElementChild.style.background=m.base;
+  sw.lastElementChild.style.background=m.color;
+  sw.setAttribute('aria-label','Colours: '+m.name.toLowerCase());
+  [img,title,sw].forEach(e=>e.style.opacity=1);
+  busy=false;
+ },300);
+};
+box.querySelector('.prev').onclick=()=>go(-1);
+box.querySelector('.next').onclick=()=>go(1);
+})();
+</script>
+<script>
+(()=>{
+const list=[
+ {name:'White and wood grain',img:'model/staircase-house-white-wood.png',color:'#a25a30'},
+ {name:'White',img:'model/staircase-house-white.png',color:'#fff'}
+];
+list.forEach(m=>new Image().src=m.img);
+const box=document.querySelector('.staircase .model-grid'),img=box.querySelector('img'),title=box.querySelector('h3'),sw=box.querySelector('.swatches');
+let i=0,busy=false;
+const go=d=>{
+ if(busy)return;busy=true;
+ [img,title,sw].forEach(e=>{e.style.transition='opacity .3s ease';e.style.opacity=0});
+ setTimeout(()=>{
+  i=(i+d+list.length)%list.length;
+  const m=list[i];
+  img.src=m.img;img.alt=m.name+' 20ft house with a pitched roof';
+  title.textContent=m.name;
+  sw.lastElementChild.style.background=m.color;
+  sw.setAttribute('aria-label','Colours: '+m.name.toLowerCase());
+  [img,title,sw].forEach(e=>e.style.opacity=1);
+  busy=false;
+ },300);
+};
+box.querySelector('.prev').onclick=()=>go(-1);
+box.querySelector('.next').onclick=()=>go(1);
+})();
+</script>
+<script>
+(()=>{
+const list=[
+ {name:'Black and cream (40ft)',img:'model01/30ft-40ft/expandable-house-30ft-40ft.png',base:'#12120f',color:'#ece4d6',alt:'Large expandable house with cream cladding, black frame and glass double doors'},
+ {name:'White and brown (40ft)',img:'model01/30ft-40ft/custom-roof-house-40ft-white-brown.png',base:'#fff',color:'#a9745a',alt:'40ft house with brown wood grain walls, white trim, pitched roof and front steps'},
+ {name:'Black and wood grain (40ft)',img:'model01/30ft-40ft/expandable-house-40ft-black-wood.png',base:'#12120f',color:'#d9854f',folded:'2480',alt:'Large expandable house with wood grain cladding, black frame, wall lights and glass double doors'},
+ {name:'Black and grey stone (30ft)',img:'model01/30ft-40ft/expandable-house-30ft-black-grey.png',base:'#12120f',color:'#8b8b8b',len:'9000',alt:'30ft expandable house with grey stone cladding, black frame, wall lights and glass double doors'},
+ {name:'White and blue, side door (30ft)',img:'model01/30ft-40ft/expandable-house-30ft-side-door-white-blue.png',base:'#fff',color:'#1f3866',len:'9000',alt:'30ft expandable house with blue cladding, white frame and glass side doors'},
+ {name:'White and grey, glass curtain wall (30ft / 40ft)',img:'model01/30ft-40ft/expandable-house-glass-wall-white-grey.png',base:'#fff',color:'#4a4c50',alt:'Expandable house with a full-length glass wall, grey cladding and white frame'}
+];
+list.forEach(m=>new Image().src=m.img);
+const box=document.querySelector('.large .model-grid'),img=box.querySelector('img'),title=box.querySelector('h3'),sw=box.querySelector('.swatches');
+let i=0,busy=false;
+const go=d=>{
+ if(busy)return;busy=true;
+ [img,title,sw].forEach(e=>{e.style.transition='opacity .3s ease';e.style.opacity=0});
+ setTimeout(()=>{
+  i=(i+d+list.length)%list.length;
+  const m=list[i];
+  img.src=m.img;img.alt=m.alt;
+  const dd=box.querySelectorAll('dd'),len=m.len||'11800';
+  dd[0].textContent='L'+len+' × W6540 × H2530 mm';
+  dd[1].textContent='L'+len+' × W2220 × H'+(m.folded||'2530')+' mm';
+  title.textContent=m.name;
+  sw.firstElementChild.style.background=m.base;
+  sw.lastElementChild.style.background=m.color;
+  sw.setAttribute('aria-label','Colours: '+m.name.toLowerCase());
+  [img,title,sw].forEach(e=>e.style.opacity=1);
+  busy=false;
+ },300);
+};
+box.querySelector('.prev').onclick=()=>go(-1);
+box.querySelector('.next').onclick=()=>go(1);
+})();
+</script>
+<script>
+(()=>{
+const list=[
+ {name:'Glass curtain wall, charcoal grey (20ft)',img:'model01/studio/studio-20ft-glass-wall-charcoal.png',base:'#3a3d44',color:'#7d8085',size:['L5900 × W6540 × H2530','L5900 × W2220 × H2530'],alt:'Charcoal grey studio with glass curtain walls and double doors'},
+ {name:'Small double wing, black and wood grain (20ft)',img:'model01/studio/studio-20ft-double-wing-black-wood.png',base:'#12120f',color:'#c4805a',size:['L5900 × W4940 × H2480','L5900 × W720 × H2480'],alt:'20ft double wing folding studio with wood grain walls and a black frame'},
+ {name:'Studio cladding, black and grey (20ft)',img:'model01/studio/studio-20ft-cladding-black-grey.png',base:'#12120f',color:'#6e6f70',size:['L5900 × W2200 × H2480','L5900 × W2200 × H2480'],alt:'20ft studio with grey cladding, a black frame, window and glass double doors'},
+ {name:'Studio cladding, white and wood grain (20ft)',img:'model01/studio/studio-20ft-cladding-white-wood.png',base:'#fff',color:'#a8784a',size:['L5900 × W2200 × H2480','L5900 × W2200 × H2480'],alt:'20ft studio with wood grain cladding, a white frame and glass double doors'}
+];
+list.forEach(m=>new Image().src=m.img);
+const box=document.querySelector('.studio .model-grid'),img=box.querySelector('img'),title=box.querySelector('h3'),sw=box.querySelector('.swatches'),dd=box.querySelectorAll('dd');
+let i=0,busy=false;
+const go=d=>{
+ if(busy)return;busy=true;
+ [img,title,sw].forEach(e=>{e.style.transition='opacity .3s ease';e.style.opacity=0});
+ setTimeout(()=>{
+  i=(i+d+list.length)%list.length;
+  const m=list[i];
+  img.src=m.img;img.alt=m.alt;
+  title.textContent=m.name;
+  m.size.forEach((v,n)=>dd[n].textContent=v+' mm');
+  sw.firstElementChild.style.background=m.base;
+  sw.lastElementChild.style.background=m.color;
+  sw.setAttribute('aria-label','Colours: '+m.name.toLowerCase());
+  [img,title,sw].forEach(e=>e.style.opacity=1);
+  busy=false;
+ },300);
+};
+box.querySelector('.prev').onclick=()=>go(-1);
+box.querySelector('.next').onclick=()=>go(1);
+})();
+</script>
+</body>
+</html>
