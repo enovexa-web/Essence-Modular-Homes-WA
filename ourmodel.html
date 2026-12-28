@@ -413,7 +413,7 @@ header .brand img{height:76px;width:auto}
   </header>
   <div class="slide active">
     <div class="photo" style="background-image:url(model/ourmodel-hero.png);background-position:center 52%"></div>
-    <div class="content"><h1>Our<br>models</h1><p>Explore our expandable container homes, designed to suit your space, style and budget.</p></div>
+    <div class="content"><h1>Our<br>models</h1><p>Explore our expandable modular homes, designed to suit your space, style and budget.</p></div>
   </div>
 </section>
 
@@ -432,10 +432,10 @@ header .brand img{height:76px;width:auto}
   <div class="reveal">
     <h2>More than houses, we create homes</h2>
     <p>We don&rsquo;t just build houses; we create homes. With our expertise, we strive to make the world a better place.</p>
-    <p>As a leading manufacturer, we turn expandable container houses into real homes, serving more people and benefiting society.</p>
+    <p>As a leading manufacturer, we turn expandable modular designs into real homes, serving more people and benefiting society.</p>
     <p>With care and dedication, we build safer, more comfortable living spaces for everyone.</p>
   </div>
-  <img class="reveal" src="model/ourmodel-intro.png" alt="White expandable container house with black frame on a paved yard">
+  <img class="reveal" src="model/ourmodel-intro.png" alt="White expandable modular home with black frame on a paved yard">
 </section>
 
 <style>
@@ -465,13 +465,13 @@ header .brand img{height:76px;width:auto}
 .model-arrow:hover{background:var(--gold);color:var(--dark);scale:1.08}
 </style>
 <section class="model">
-  <h2 class="reveal"><span class="size">20ft</span> expandable container house</h2>
+  <h2 class="reveal"><span class="size">20ft</span> expandable modular home</h2>
   <div class="model-stage">
   <div class="model-grid" aria-live="polite">
     <div>
       <div class="swap">
       <div class="swatches" role="img" aria-label="Colours: black and white"><span style="background:#12120f"></span><span style="background:#fff"></span></div>
-      <img class="reveal" src="model/model-20ft-black-white.png" alt="Front view of the 20ft expandable container house in black and white">
+      <img class="reveal" src="model/model-20ft-black-white.png" alt="Front view of the 20ft expandable modular home in black and white">
       </div>
       <div class="model-nav">
       <button type="button" class="model-arrow prev" aria-label="Previous model"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
@@ -877,7 +877,7 @@ const go=d=>{
  setTimeout(()=>{
   i=(i+d+models.length)%models.length;
   const m=models[i];
-  img.src=m.img;img.alt='View of the 20ft expandable container house in '+m.name.toLowerCase();
+  img.src=m.img;img.alt='View of the 20ft expandable modular home in '+m.name.toLowerCase();
   title.textContent=m.name;
   
   sw.replaceChildren(...[m.base||'#12120f',m.color,m.extra].filter(Boolean).map(c=>{const e=document.createElement('span');e.style.background=c;return e}));
